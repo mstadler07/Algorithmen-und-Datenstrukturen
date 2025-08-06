@@ -1,0 +1,17 @@
+image: gitlab.lrz.de:5005/hm/dockerhub/algdati:latest
+
+ctest:
+  stage: test
+  script:
+    - mkdir build && cd build
+    - cmake ..
+    - make
+    - ctest -V
+
+valgrind:
+  stage: test
+  script:
+    - mkdir build && cd build
+    - cmake -DCMAKE_BUILD_TYPE=Debug ..
+    - make
+    - valgrind --leak-check=full --error-exitcode=1 ./test/testTrie
